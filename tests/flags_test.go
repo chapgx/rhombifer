@@ -24,7 +24,6 @@ func TestFlags(t *testing.T) {
 	}
 
 	expectedvalues := []string{"hello", "world"}
-
 	// values should defer to command if flags does not require it
 	for idx, expectedval := range expectedvalues {
 		got := cmd.Values[idx]
@@ -34,7 +33,8 @@ func TestFlags(t *testing.T) {
 	}
 
 	os.Args = []string{"programanme", "cmd", "--bar", "hello", "world"}
-
+	// BUG:(richard) this fails when run throuhg go test but works on DAP.
+	// maybe the error has to do with how go runs its test
 	e = rhombifer.Start()
 	if e != nil {
 		t.Fatal(e)
