@@ -77,6 +77,7 @@ func (f *Flag) SetRequired() *Flag {
 
 // Exec sets a run function if any and returns a pointer to instane f
 func (f *Flag) Exec(fn Run) *Flag {
+	// TODO:(richard) how to pass the args to the run function
 	f.Run = fn
 	return f
 }

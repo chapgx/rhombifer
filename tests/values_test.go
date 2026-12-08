@@ -27,7 +27,7 @@ func TestCommandValues(t *testing.T) {
 	)
 	r.AddSubs(cmd)
 
-	os.Args = []string{"sample", "cmd", "--fiji", "~/hello/world"}
+	os.Args = []string{"sample", "cmd", "--fiji", "~/hello/world_file.txt", "picadillo"}
 	e := rhombifer.Start()
 	if e != nil {
 		t.Fatal(e)

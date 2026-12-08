@@ -80,7 +80,7 @@ func isLetter(ch byte) bool {
 		'A' <= ch && ch <= 'Z' ||
 		ch == '.' || ch == ',' || ch == ';' || ch == '-' || ch == '_' ||
 		ch >= '0' && ch <= '9' ||
-		ch == '/' || ch == '\\'
+		ch == '/' || ch == '\\' || ch == '~'
 }
 
 // peekchar looks at the next character in the input

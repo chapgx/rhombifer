@@ -10,6 +10,7 @@ import (
 )
 
 func TestRootAndExe(t *testing.T) {
+	// TODO:(richard) this  test does not pass (probably due to broken rhombifer API)
 	root := rhombi.Root()
 	root.Run = func(args ...string) error {
 		fmt.Println("hello world from root")
