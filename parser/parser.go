@@ -178,9 +178,35 @@ func (p *Parser) isprevtoken(t tokens.Type) bool {
 	return p.prevToken.Type == t
 }
 
-func (p *Parser) parse_short_flags() []ast.Flag {
+func (p *Parser) parse_short_flags() (ast.Flag, []ast.Flag) {
 	if p.currToken.Type != tokens.IDENT {
 		panic(fmt.Sprintf("expected ident token got %+v", p.currToken))
+	}
+
+	// note(richard): this checks if the assumed short flag is actually a short flag or
+	// a flag with a singel -
+	if tokens.IsTokenFlag(p.currToken.Literal) {
+		p.currToken.Type = tokens.FLAG
+		flag := ast.Flag{
+			Token: p.currToken,
+			Name:  p.currToken.Literal,
+		}
+		p.nexttoken()
+
+		for p.currToken.Type != tokens.DASH && p.currToken.Type != tokens.EOF {
+			// note: if it is a quote we parse the quote
+			if p.currToken.Type == tokens.QUOTE {
+				quote := p.parse_quote()
+				flag.Value = append(flag.Value, quote.Content)
+				p.nexttoken()
+				continue
+			}
+
+			flag.Value = append(flag.Value, p.currToken.Literal)
+			p.nexttoken()
+		}
+
+		return flag, nil
 	}
 
 	var flags []ast.Flag
@@ -192,7 +218,7 @@ func (p *Parser) parse_short_flags() []ast.Flag {
 		flags = append(flags, flag)
 	}
 
-	return flags
+	return ast.Flag{}, flags
 }
 
 func (p *Parser) parse_dash() []ast.Flag {
@@ -208,7 +234,10 @@ func (p *Parser) parse_dash() []ast.Flag {
 	}
 
 	p.nexttoken()
-	flags := p.parse_short_flags()
+	flag, flags := p.parse_short_flags()
+	if !flag.IsNil() {
+		return []ast.Flag{flag}
+	}
 	p.nexttoken()
 
 	// NOTE: values are added to the last flag and lifted by the command

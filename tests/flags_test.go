@@ -13,6 +13,7 @@ func TestFlags(t *testing.T) {
 	cmd.AddFlags(
 		rhombifer.NewFlag("fiji", "im foo").SetRequired().SetShortFormat("f"),
 		rhombifer.NewFlag("bar", "im bar").SetShortFormat("b").SetValuesRequired(),
+		rhombifer.NewFlag("pat", "im pat"),
 	)
 	r.AddSubs(cmd)
 
@@ -32,7 +33,7 @@ func TestFlags(t *testing.T) {
 		}
 	}
 
-	os.Args = []string{"programanme", "cmd", "--bar", "hello", "world"}
+	os.Args = []string{"programanme", "cmd", "--bar", "hello", "world", "-pat"}
 	// BUG:(richard) this fails when run throuhg go test but works on DAP.
 	// maybe the error has to do with how go runs its test
 	e = rhombifer.Start()
@@ -47,6 +48,11 @@ func TestFlags(t *testing.T) {
 		if got != expectedval {
 			t.Fatalf("expected %q got %q", expectedval, got)
 		}
+	}
+
+	patflag := cmd.CheckForFlag("pat")
+	if patflag == nil {
+		t.Fatal("expected to find pat from -pat but got nil")
 	}
 
 	// NOTE: testing with short flag
