@@ -1,5 +1,6 @@
 
 # Features
+- [ ] Make the single - parse as a long flag first configurable through the config
 
 # BUGS
 - [ ] No configuration set application crashes
